@@ -1,0 +1,21 @@
+databases:
+  - name: ingilizce-db
+    plan: basic-256mb
+    databaseName: ip
+    user: ip
+services:
+  - type: web
+    name: ingilizce-performans
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ingilizce-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.13.0
